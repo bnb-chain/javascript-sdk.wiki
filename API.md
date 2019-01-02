@@ -70,7 +70,7 @@ client.recoverAccountFromPrivateKey(privateKey)
 
   - privateKey - **String**: The accounts private key. This should never be shared or stored unencrypted in localStorage! Also make sure to null the memory after usage.
 
-### getBalance
+### Get Balances
 
 ```js
 client.getBalance(address)
@@ -93,7 +93,7 @@ client.getBalance(address)
 ]
 ```
 
-### Place an Order
+## Place an Order
 
 ```js
 client.placeOrder(address, symbol, side, price, quantity, sequence)
@@ -129,7 +129,7 @@ client.placeOrder(address, symbol, side, price, quantity, sequence)
 
 ```
 
-### Transfer Tokens
+## Transfer Tokens
 
 ```js
 client.transfer(fromAddress, toAddress, amount, asset, memo, sequence)
