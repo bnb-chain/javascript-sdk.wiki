@@ -34,15 +34,3 @@ amino.marshalBinary(data)
 
 amino.marshalBinaryBare(data)
 ```
-
-## transactions
-
-Every tx has a specified type and encode prefix:
-
-Some supported type prefixes are as follows:
-
-  | type           | name        | prefix   |
-  | :------------- | :---------- | :------- |
-  | MsgSend        | transfer    | 2A2C87FA |
-  | NewOrderMsg    | placeOrder  | CE6DC043 |
-  | CancelOrderMsg | cancelOrder | 166E681B |
