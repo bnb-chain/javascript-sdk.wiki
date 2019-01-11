@@ -37,7 +37,7 @@ amino.marshalBinary(data)
 amino.marshalBinaryBare(data)
 ```
 
-# Ledger
+## Ledger
 
 The following code is an example of what you can do with the Ledger support:
 
