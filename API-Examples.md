@@ -73,7 +73,7 @@ const ledger = sdk.ledger
   // get public key
   let pk
   try {
-    pk = (await app.publicKeySecp256k1(hdPath)).pk
+    pk = (await app.getPublicKey(hdPath)).pk
     console.log("public key", pk)
   } catch ({ message, statusCode }) {
     console.error("pk error", message, statusCode)
@@ -88,7 +88,7 @@ const ledger = sdk.ledger
 
   // sign a tx
   try {
-    const signature = (await app.signSecp256k1(txMsg, hdPath)).signature
+    const signature = (await app.sign(txMsg, hdPath)).signature
     console.log("signature", signature)
   } catch ({ message, statusCode }) {
     console.error("sign error", message, statusCode)
