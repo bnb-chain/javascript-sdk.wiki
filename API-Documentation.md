@@ -1005,4 +1005,3 @@ serializes a public key in a 33-byte compressed format.
 | Param | Type |
 | --- | --- |
 | unencodedPubKey | <code>Elliptic.PublicKey</code> | 
-
