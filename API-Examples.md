@@ -1,3 +1,53 @@
+## client
+
+### Example of a wallet-to-wallet transfer
+
+```js
+const BnbApiClient = require('@binance-chain/javascript-sdk');
+const axios = require('axios');
+
+const asset = 'BNB'; // asset string
+const amount = 1.123; // amount float
+const addressTo = 'tbnb1hgm0p7khfk85zpz5v0j8wnej3a90w709zzlffd'; // addressTo string
+const addressFrom = BnbApiClient.crypto.getAddressFromPrivateKey(privKey); // addressFrom string
+const message = 'A note to you'; // memo string
+const api = 'https://testnet-dex.binance.org/'; /// api string
+
+let privKey = 'DEADBEEF'; // privkey hexstring (keep this safe)
+
+const bnbClient = new BnbApiClient(api);
+const httpClient = axios.create({ baseURL: api });
+const sequenceURL = `${api}api/v1/account/${addressFrom}/sequence`;
+
+httpClient
+.get(sequenceURL)
+.then((response) => {
+  const sequence = response.data.sequence || 0;
+  bnbClient.setPrivateKey(privKey);
+  bnbClient.initChain()
+  .then((res) => {
+    bnbClient.transfer(addressFrom, addressTo, amount, asset, message, sequence)
+    .then((result) => {
+      console.log(result);
+      if (result.status === 200) {
+        console.log('success', result.result[0].hash);
+      } else {
+        console.error('error', result);
+      }
+    })
+    .catch((err) => {
+      console.error('error', err);
+    });
+  })
+  .catch((error) => {
+    console.error('error', error);
+  });
+})
+.catch((error) => {
+  console.log(error);
+});
+```
+
 ## crypto
 
 Generate privatekey, address, keystore and mnemonics:
