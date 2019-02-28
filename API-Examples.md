@@ -53,25 +53,32 @@ httpClient
 Generate privatekey, address, keystore and mnemonics:
 
 ```js
+// keystore
 const keyStore = crypto.generateKeyStore(privateKey, password)
 
+// generate key entropy
 const privateKey = crypto.generatePrivateKey()
 
+// addresses
 const address = crypto.getAddressFromPublicKey(publicKey)
 // or
 const address = crypto.getAddressFromPrivateKey(privateKey)
 
-const mneonic = crypto.getMnemonicFromPrivateKey(privateKey)
-crypto.generateMnemonic() // => 24 words
+// mnemonic
+const mnemonic = crypto.generateMnemonic() // => 24 words
+console.log('valid mnemonic?', crypto.validateMnemonic(mnemonic))
 ```
 
 Recover private keys, addresses from keystore and mnemonics:
 
 ```js
+// recover from keystore
 const privateKey = crypto.getPrivateKeyFromKeyStore(keystore, password)
 
+// recover from mnemonic
 const privateKey = crypto.getPrivateKeyFromMnemonic(mnemonic)
 
+// get an address
 const address = crypto.getAddressFromPrivateKey(privateKey)
 ```
 
