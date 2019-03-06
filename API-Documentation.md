@@ -80,7 +80,7 @@ The Binance Chain client.
 <a name="module_client.BncClient+transfer"></a>
 
 #### bncClient.transfer(fromAddress, toAddress, amount, asset, memo, sequence)
-Transfer tokens from one address to another.
+Transfer tokens from one address to another. Returns a Promise.
 
 **Kind**: instance method of [<code>BncClient</code>](#module_client.BncClient)  
 
@@ -96,7 +96,7 @@ Transfer tokens from one address to another.
 <a name="module_client.BncClient+cancelOrder"></a>
 
 #### bncClient.cancelOrder(fromAddress, symbol, refid, sequence)
-Cancel an order.
+Cancel an order. Returns a Promise.
 
 **Kind**: instance method of [<code>BncClient</code>](#module_client.BncClient)  
 
@@ -110,7 +110,7 @@ Cancel an order.
 <a name="module_client.BncClient+placeOrder"></a>
 
 #### bncClient.placeOrder(address, symbol, side, price, quantity, sequence, timeinforce)
-Place an order.
+Place an order. Returns a Promise.
 
 **Kind**: instance method of [<code>BncClient</code>](#module_client.BncClient)  
 
@@ -127,7 +127,7 @@ Place an order.
 <a name="module_client.BncClient+_sendTransaction"></a>
 
 #### bncClient.\_sendTransaction(msg, stdSignMsg, address, sequence, memo, sync) ⇒ <code>Object</code>
-Broadcast a raw transaction to the blockchain.
+Broadcast a raw transaction to the blockchain. Returns a Promise.
 
 **Kind**: instance method of [<code>BncClient</code>](#module_client.BncClient)  
 **Returns**: <code>Object</code> - response (success or fail)  
@@ -144,7 +144,7 @@ Broadcast a raw transaction to the blockchain.
 <a name="module_client.BncClient+getBalance"></a>
 
 #### bncClient.getBalance(address)
-get balance
+Get an address balance. Returns a Promise.
 
 **Kind**: instance method of [<code>BncClient</code>](#module_client.BncClient)  
 
