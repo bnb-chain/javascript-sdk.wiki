@@ -118,11 +118,11 @@ Place an order.
 | --- | --- | --- | --- |
 | address | <code>String</code> |  |  |
 | symbol | <code>String</code> |  | the market pair |
-| side | <code>String</code> |  |  |
+| side | <code>Number</code> |  | 1-Buy, 2-Sell |
 | price | <code>Number</code> |  |  |
 | quantity | <code>Number</code> |  |  |
 | sequence | <code>Number</code> |  |  |
-| timeinforce | <code>Number</code> | <code>1</code> | (1-GTC(Good Till Expire), 3-IOC(Immediate or Cancel)) |
+| timeinforce | <code>Number</code> | <code>1</code> | 1-GTC(Good Till Expire), 3-IOC(Immediate or Cancel) |
 
 <a name="module_client.BncClient+_sendTransaction"></a>
 
