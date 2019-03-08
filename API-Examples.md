@@ -19,12 +19,13 @@ const bnbClient = new BnbApiClient(api);
 const httpClient = axios.create({ baseURL: api });
 const sequenceURL = `${api}api/v1/account/${addressFrom}/sequence`;
 
+bnbClient.setPrivateKey(privKey);
+bnbClient.initChain();
+
 httpClient
 .get(sequenceURL)
 .then((response) => {
   const sequence = response.data.sequence || 0;
-  bnbClient.setPrivateKey(privKey);
-  bnbClient.initChain()
   .then((res) => {
     bnbClient.transfer(addressFrom, addressTo, amount, asset, message, sequence)
     .then((result) => {
