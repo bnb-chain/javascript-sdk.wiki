@@ -23,30 +23,22 @@ bnbClient.setPrivateKey(privKey);
 bnbClient.initChain();
 
 httpClient
-.get(sequenceURL)
-.then((response) => {
-  const sequence = response.data.sequence || 0;
+  .get(sequenceURL)
   .then((res) => {
-    bnbClient.transfer(addressFrom, addressTo, amount, asset, message, sequence)
-    .then((result) => {
+      const sequence = res.data.sequence || 0
+      return bnbClient.transfer(addressFrom, addressTo, amount, asset, message, sequence)
+  })
+  .then((result) => {
       console.log(result);
       if (result.status === 200) {
         console.log('success', result.result[0].hash);
       } else {
         console.error('error', result);
       }
-    })
-    .catch((err) => {
-      console.error('error', err);
-    });
   })
   .catch((error) => {
     console.error('error', error);
   });
-})
-.catch((error) => {
-  console.log(error);
-});
 ```
 
 ## crypto
