@@ -20,6 +20,7 @@ const httpClient = axios.create({ baseURL: api });
 const sequenceURL = `${api}api/v1/account/${addressFrom}/sequence`;
 
 bnbClient.setPrivateKey(privKey);
+bnbClient.chooseNetwork("testnet"); // or this can be "mainnet"
 bnbClient.initChain();
 
 httpClient
