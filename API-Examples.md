@@ -140,6 +140,7 @@ const ledger = sdk.ledger
 
   // sign a tx
   try {
+    const address = await app.showAddress()
     const signature = (await app.sign(txMsg, hdPath)).signature
     console.log("signature", signature)
   } catch ({ message, statusCode }) {
