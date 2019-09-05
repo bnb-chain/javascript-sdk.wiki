@@ -9,6 +9,8 @@
 <dd></dd>
 <dt><a href="#amino.module_encode">encode</a></dt>
 <dd></dd>
+<dt><a href="#module_gov">gov</a></dt>
+<dd></dd>
 <dt><a href="#module_ledger">ledger</a></dt>
 <dd></dd>
 <dt><a href="#module_rpc">rpc</a></dt>
@@ -27,6 +29,17 @@
 </dd>
 </dl>
 
+## Constants
+
+<dl>
+<dt><a href="#checkNumber">checkNumber</a></dt>
+<dd><p>validate the input number.</p>
+</dd>
+<dt><a href="#checkCoins">checkCoins</a></dt>
+<dd><p>basic validation of coins</p>
+</dd>
+</dl>
+
 <a name="module_client"></a>
 
 ## client
@@ -34,10 +47,11 @@
 * [client](#module_client)
     * _static_
         * [.BncClient](#module_client.BncClient)
-            * [new exports.BncClient(server, useAsyncBroadcast)](#new_module_client.BncClient_new)
+            * [new exports.BncClient(server, useAsyncBroadcast, source)](#new_module_client.BncClient_new)
             * [.initChain()](#module_client.BncClient+initChain) ⇒ <code>Promise</code>
             * [.chooseNetwork(network)](#module_client.BncClient+chooseNetwork)
-            * [.setPrivateKey()](#module_client.BncClient+setPrivateKey) ⇒ <code>Promise</code>
+            * [.setPrivateKey(privateKey, localOnly)](#module_client.BncClient+setPrivateKey) ⇒ <code>Promise</code>
+            * [.setAccountNumber(accountNumber)](#module_client.BncClient+setAccountNumber)
             * [.useAsyncBroadcast(useAsyncBroadcast)](#module_client.BncClient+useAsyncBroadcast) ⇒ <code>BncClient</code>
             * [.setSigningDelegate(delegate)](#module_client.BncClient+setSigningDelegate) ⇒ <code>BncClient</code>
             * [.setBroadcastDelegate(delegate)](#module_client.BncClient+setBroadcastDelegate) ⇒ <code>BncClient</code>
@@ -48,6 +62,7 @@
             * [.multiSend(fromAddress, outputs, memo, sequence)](#module_client.BncClient+multiSend) ⇒ <code>Promise</code>
             * [.cancelOrder(fromAddress, symbol, refid, sequence)](#module_client.BncClient+cancelOrder) ⇒ <code>Promise</code>
             * [.placeOrder(address, symbol, side, price, quantity, sequence, timeinforce)](#module_client.BncClient+placeOrder) ⇒ <code>Promise</code>
+            * [.list(address, proposalId, baseAsset, quoteAsset, initPrice, sequence)](#module_client.BncClient+list) ⇒ <code>Promise</code>
             * [._prepareTransaction(msg, stdSignMsg, address, sequence, memo)](#module_client.BncClient+_prepareTransaction) ⇒ [<code>Transaction</code>](#Transaction)
             * [.sendTransaction(tx, sync)](#module_client.BncClient+sendTransaction) ⇒ <code>Promise</code>
             * [.sendRawTransaction(signedBz, sync)](#module_client.BncClient+sendRawTransaction) ⇒ <code>Promise</code>
@@ -61,12 +76,11 @@
             * [.recoverAccountFromKeystore(keystore, keystore)](#module_client.BncClient+recoverAccountFromKeystore)
             * [.recoverAccountFromMnemonic(mneomnic)](#module_client.BncClient+recoverAccountFromMnemonic)
             * [.recoverAccountFromPrivateKey(privateKey)](#module_client.BncClient+recoverAccountFromPrivateKey)
-            * [.checkAddress(address)](#module_client.BncClient+checkAddress) ⇒ <code>Boolean</code>
+            * [.checkAddress(address, prefix)](#module_client.BncClient+checkAddress) ⇒ <code>Boolean</code>
             * [.getClientKeyAddress()](#module_client.BncClient+getClientKeyAddress) ⇒ <code>String</code>
         * [.DefaultSigningDelegate](#module_client.DefaultSigningDelegate) ⇒ [<code>Transaction</code>](#Transaction)
         * [.DefaultBroadcastDelegate](#module_client.DefaultBroadcastDelegate)
         * [.LedgerSigningDelegate](#module_client.LedgerSigningDelegate) ⇒ <code>function</code>
-        * [.checkNumber](#module_client.checkNumber)
     * _inner_
         * [~checkOutputs(outputs)](#module_client..checkOutputs)
         * [~calInputCoins(inputs, coins)](#module_client..calInputCoins)
@@ -79,10 +93,11 @@ The Binance Chain client.
 **Kind**: static class of [<code>client</code>](#module_client)  
 
 * [.BncClient](#module_client.BncClient)
-    * [new exports.BncClient(server, useAsyncBroadcast)](#new_module_client.BncClient_new)
+    * [new exports.BncClient(server, useAsyncBroadcast, source)](#new_module_client.BncClient_new)
     * [.initChain()](#module_client.BncClient+initChain) ⇒ <code>Promise</code>
     * [.chooseNetwork(network)](#module_client.BncClient+chooseNetwork)
-    * [.setPrivateKey()](#module_client.BncClient+setPrivateKey) ⇒ <code>Promise</code>
+    * [.setPrivateKey(privateKey, localOnly)](#module_client.BncClient+setPrivateKey) ⇒ <code>Promise</code>
+    * [.setAccountNumber(accountNumber)](#module_client.BncClient+setAccountNumber)
     * [.useAsyncBroadcast(useAsyncBroadcast)](#module_client.BncClient+useAsyncBroadcast) ⇒ <code>BncClient</code>
     * [.setSigningDelegate(delegate)](#module_client.BncClient+setSigningDelegate) ⇒ <code>BncClient</code>
     * [.setBroadcastDelegate(delegate)](#module_client.BncClient+setBroadcastDelegate) ⇒ <code>BncClient</code>
@@ -93,6 +108,7 @@ The Binance Chain client.
     * [.multiSend(fromAddress, outputs, memo, sequence)](#module_client.BncClient+multiSend) ⇒ <code>Promise</code>
     * [.cancelOrder(fromAddress, symbol, refid, sequence)](#module_client.BncClient+cancelOrder) ⇒ <code>Promise</code>
     * [.placeOrder(address, symbol, side, price, quantity, sequence, timeinforce)](#module_client.BncClient+placeOrder) ⇒ <code>Promise</code>
+    * [.list(address, proposalId, baseAsset, quoteAsset, initPrice, sequence)](#module_client.BncClient+list) ⇒ <code>Promise</code>
     * [._prepareTransaction(msg, stdSignMsg, address, sequence, memo)](#module_client.BncClient+_prepareTransaction) ⇒ [<code>Transaction</code>](#Transaction)
     * [.sendTransaction(tx, sync)](#module_client.BncClient+sendTransaction) ⇒ <code>Promise</code>
     * [.sendRawTransaction(signedBz, sync)](#module_client.BncClient+sendRawTransaction) ⇒ <code>Promise</code>
@@ -106,17 +122,18 @@ The Binance Chain client.
     * [.recoverAccountFromKeystore(keystore, keystore)](#module_client.BncClient+recoverAccountFromKeystore)
     * [.recoverAccountFromMnemonic(mneomnic)](#module_client.BncClient+recoverAccountFromMnemonic)
     * [.recoverAccountFromPrivateKey(privateKey)](#module_client.BncClient+recoverAccountFromPrivateKey)
-    * [.checkAddress(address)](#module_client.BncClient+checkAddress) ⇒ <code>Boolean</code>
+    * [.checkAddress(address, prefix)](#module_client.BncClient+checkAddress) ⇒ <code>Boolean</code>
     * [.getClientKeyAddress()](#module_client.BncClient+getClientKeyAddress) ⇒ <code>String</code>
 
 <a name="new_module_client.BncClient_new"></a>
 
-#### new exports.BncClient(server, useAsyncBroadcast)
+#### new exports.BncClient(server, useAsyncBroadcast, source)
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| server | <code>string</code> |  | Binance Chain public url |
+| server | <code>String</code> |  | Binance Chain public url |
 | useAsyncBroadcast | <code>Boolean</code> | <code>false</code> | use async broadcast mode, faster but less guarantees (default off) |
+| source | <code>Number</code> | <code>0</code> | where does this transaction come from (default 0) |
 
 <a name="module_client.BncClient+initChain"></a>
 
@@ -137,10 +154,27 @@ Sets the client network (testnet or mainnet).
 
 <a name="module_client.BncClient+setPrivateKey"></a>
 
-#### bncClient.setPrivateKey() ⇒ <code>Promise</code>
+#### bncClient.setPrivateKey(privateKey, localOnly) ⇒ <code>Promise</code>
 Sets the client's private key for calls made by this client. Asynchronous.
 
 **Kind**: instance method of [<code>BncClient</code>](#module_client.BncClient)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| privateKey | <code>string</code> |  | the private key hexstring |
+| localOnly | <code>boolean</code> | <code>false</code> | set this to true if you will supply an account_number yourself via `setAccountNumber`. Warning: You must do that if you set this to true! |
+
+<a name="module_client.BncClient+setAccountNumber"></a>
+
+#### bncClient.setAccountNumber(accountNumber)
+Sets the client's account number.
+
+**Kind**: instance method of [<code>BncClient</code>](#module_client.BncClient)  
+
+| Param | Type |
+| --- | --- |
+| accountNumber | <code>boolean</code> | 
+
 <a name="module_client.BncClient+useAsyncBroadcast"></a>
 
 #### bncClient.useAsyncBroadcast(useAsyncBroadcast) ⇒ <code>BncClient</code>
@@ -294,6 +328,21 @@ Place an order.
 | quantity | <code>Number</code> |  |  |
 | sequence | <code>Number</code> | <code></code> | optional sequence |
 | timeinforce | <code>Number</code> | <code>1</code> | (1-GTC(Good Till Expire), 3-IOC(Immediate or Cancel)) |
+
+<a name="module_client.BncClient+list"></a>
+
+#### bncClient.list(address, proposalId, baseAsset, quoteAsset, initPrice, sequence) ⇒ <code>Promise</code>
+**Kind**: instance method of [<code>BncClient</code>](#module_client.BncClient)  
+**Returns**: <code>Promise</code> - resolves with response (success or fail)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| address | <code>String</code> |  |  |
+| proposalId | <code>Number</code> |  |  |
+| baseAsset | <code>String</code> |  |  |
+| quoteAsset | <code>String</code> |  |  |
+| initPrice | <code>Number</code> |  |  |
+| sequence | <code>Number</code> | <code></code> | optional sequence |
 
 <a name="module_client.BncClient+_prepareTransaction"></a>
 
@@ -460,7 +509,7 @@ Recovers an account using private key.
 
 <a name="module_client.BncClient+checkAddress"></a>
 
-#### bncClient.checkAddress(address) ⇒ <code>Boolean</code>
+#### bncClient.checkAddress(address, prefix) ⇒ <code>Boolean</code>
 Validates an address.
 
 **Kind**: instance method of [<code>BncClient</code>](#module_client.BncClient)  
@@ -468,6 +517,7 @@ Validates an address.
 | Param | Type |
 | --- | --- |
 | address | <code>String</code> | 
+| prefix | <code>String</code> | 
 
 <a name="module_client.BncClient+getClientKeyAddress"></a>
 
@@ -511,17 +561,6 @@ The Ledger signing delegate.
 | function | <code>preSignCb</code> | 
 | function | <code>postSignCb</code> | 
 | function | <code>errCb</code> | 
-
-<a name="module_client.checkNumber"></a>
-
-### client.checkNumber
-validate the input number.
-
-**Kind**: static constant of [<code>client</code>](#module_client)  
-
-| Param | Type |
-| --- | --- |
-| value | <code>Number</code> | 
 
 <a name="module_client..checkOutputs"></a>
 
@@ -590,6 +629,7 @@ Checks whether an address is valid.
 | Param | Type | Description |
 | --- | --- | --- |
 | address | <code>string</code> | the bech32 address to decode |
+| hrp | <code>string</code> | the prefix to check for the bech32 address |
 
 <a name="module_crypto.encodeAddress"></a>
 
@@ -768,6 +808,7 @@ Get a private key from mnemonic words.
 | mnemonic | <code>string</code> | the mnemonic phrase words |
 | derive | <code>Boolean</code> | derive a private key using the default HD path (default: true) |
 | index | <code>number</code> | the bip44 address index (default: 0) |
+| password | <code>string</code> | according to bip39 |
 
 <a name="amino.module_decode"></a>
 
@@ -941,6 +982,130 @@ prefixed with bytes length
 | fieldNum | <code>Number</code> | object field index |
 | arr | <code>Array</code> |  |
 | isByteLenPrefix | <code>Boolean</code> |  |
+
+<a name="module_gov"></a>
+
+## gov
+
+* [gov](#module_gov)
+    * _static_
+        * [.voteOption](#module_gov.voteOption)
+    * _inner_
+        * [~Gov](#module_gov..Gov)
+            * [new Gov(bncClient)](#new_module_gov..Gov_new)
+            * [.submitListProposal(listParams)](#module_gov..Gov+submitListProposal)
+            * [.submitProposal(address, title, description, proposalType, initialDeposit, votingPeriod)](#module_gov..Gov+submitProposal) ⇒ <code>Promise</code>
+            * [.deposit(proposalId, address, coins)](#module_gov..Gov+deposit)
+            * [.vote(proposalId, voter, option)](#module_gov..Gov+vote)
+
+<a name="module_gov.voteOption"></a>
+
+### gov.voteOption
+VoteOption
+
+**Kind**: static constant of [<code>gov</code>](#module_gov)  
+**Example**  
+```js
+OptionEmpty - 0x00
+OptionYes - 0x01
+OptionAbstain - 0x02
+OptionNo - 0x03
+OptionNoWithVeto - 0x04
+```
+<a name="module_gov..Gov"></a>
+
+### gov~Gov
+**Kind**: inner class of [<code>gov</code>](#module_gov)  
+
+* [~Gov](#module_gov..Gov)
+    * [new Gov(bncClient)](#new_module_gov..Gov_new)
+    * [.submitListProposal(listParams)](#module_gov..Gov+submitListProposal)
+    * [.submitProposal(address, title, description, proposalType, initialDeposit, votingPeriod)](#module_gov..Gov+submitProposal) ⇒ <code>Promise</code>
+    * [.deposit(proposalId, address, coins)](#module_gov..Gov+deposit)
+    * [.vote(proposalId, voter, option)](#module_gov..Gov+vote)
+
+<a name="new_module_gov..Gov_new"></a>
+
+#### new Gov(bncClient)
+
+| Param | Type |
+| --- | --- |
+| bncClient | <code>Object</code> | 
+
+<a name="module_gov..Gov+submitListProposal"></a>
+
+#### gov.submitListProposal(listParams)
+Submit a list proposal along with an initial deposit
+
+**Kind**: instance method of [<code>Gov</code>](#module_gov..Gov)  
+
+| Param | Type |
+| --- | --- |
+| listParams | <code>Object</code> | 
+
+**Example**  
+```js
+var listParams = {
+ title: 'New trading pair',
+ description: '',
+ baseAsset: 'BTC',
+ quoteAsset: 'BNB',
+ initPrice: 1,
+ address: '',
+ initialDeposit: 2000,
+ expireTime: 1570665600,
+ votingPeriod: 604800
+}
+```
+<a name="module_gov..Gov+submitProposal"></a>
+
+#### gov.submitProposal(address, title, description, proposalType, initialDeposit, votingPeriod) ⇒ <code>Promise</code>
+Submit a proposal along with an initial deposit.
+Proposal title, description, type and deposit can
+be given directly or through a proposal JSON file.
+
+**Kind**: instance method of [<code>Gov</code>](#module_gov..Gov)  
+**Returns**: <code>Promise</code> - resolves with response (success or fail)  
+
+| Param | Type |
+| --- | --- |
+| address | <code>String</code> | 
+| title | <code>String</code> | 
+| description | <code>String</code> | 
+| proposalType | <code>Number</code> | 
+| initialDeposit | <code>Number</code> | 
+| votingPeriod | <code>String</code> | 
+
+<a name="module_gov..Gov+deposit"></a>
+
+#### gov.deposit(proposalId, address, coins)
+Deposit tokens for activing proposal
+
+**Kind**: instance method of [<code>Gov</code>](#module_gov..Gov)  
+
+| Param | Type |
+| --- | --- |
+| proposalId | <code>Number</code> | 
+| address | <code>String</code> | 
+| coins | <code>Array</code> | 
+
+**Example**  
+```js
+var coins = [{
+  "denom": "BNB",
+  "amount": 10
+}]
+```
+<a name="module_gov..Gov+vote"></a>
+
+#### gov.vote(proposalId, voter, option)
+**Kind**: instance method of [<code>Gov</code>](#module_gov..Gov)  
+
+| Param | Type |
+| --- | --- |
+| proposalId | <code>Number</code> | 
+| voter | <code>String</code> | 
+| option | <code>VoteOption</code> | 
 
 <a name="module_ledger"></a>
 
@@ -1558,6 +1723,7 @@ Creates a new transaction object.
 | type | <code>String</code> | transaction type |
 | data.msg | <code>Object</code> | object data of tx type |
 | data.sequence | <code>Number</code> | transaction counts |
+| data.source | <code>Number</code> | where does this transaction come from |
 
 **Example**  
 ```js
@@ -1568,6 +1734,7 @@ var rawTx = {
   msg: {},
   type: 'NewOrderMsg',
   sequence: 29,
+  source: 0
 };
 var tx = new Transaction(rawTx);
 ```
@@ -1627,3 +1794,26 @@ serializes a public key in a 33-byte compressed format.
 | Param | Type |
 | --- | --- |
 | unencodedPubKey | <code>Elliptic.PublicKey</code> | 
+
+<a name="checkNumber"></a>
+
+## checkNumber
+validate the input number.
+
+**Kind**: global constant  
+
+| Param | Type |
+| --- | --- |
+| value | <code>Number</code> | 
+
+<a name="checkCoins"></a>
+
+## checkCoins
+basic validation of coins
+
+**Kind**: global constant  
+
+| Param | Type |
+| --- | --- |
+| coins | <code>Array</code> | 
+
