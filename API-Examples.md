@@ -25,13 +25,13 @@ let privKey = 'DEADBEEF'; // privkey hexstring (keep this safe)
 
 const bnbClient = new BnbApiClient(api);
 const httpClient = axios.create({ baseURL: api });
-const sequenceURL = `${api}api/v1/account/${addressFrom}/sequence`;
 
 bnbClient.chooseNetwork("testnet"); // or this can be "mainnet"
 bnbClient.setPrivateKey(privKey);
 bnbClient.initChain();
 
 const addressFrom = bnbClient.getClientKeyAddress(); // sender address string (e.g. bnb1...)
+const sequenceURL = `${api}api/v1/account/${addressFrom}/sequence`;
 
 httpClient
   .get(sequenceURL)
