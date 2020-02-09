@@ -51,6 +51,37 @@ httpClient
     console.error('error', error);
   });
 ```
+### Example of token issuance
+
+```js
+const BnbApiClient = require('@binance-chain/javascript-sdk');
+const crypto = BnbApiClient.crypto;
+const utils = BnbApiClient.utils;
+
+// Token params
+const tokenName = "Your Token Name";
+const tokenSymb = "SYMBOL";
+const tokenSupp = 1000000; // one million tokens
+const tokenMint = false; // mintable token?
+
+// Account params
+const tokenAddr = "** PUT THE ISSUER ADDRESS HERE **";
+const mnemonic = "** PUT THE ISSUER MNEMONIC HERE **";
+const privKey = crypto.getPrivateKeyFromMnemonic(mnemonic);
+
+const api = "https://testnet-dex.binance.org/"; // api string; remove "testnet-" for mainnet
+const net = "testnet"; // or this can be "mainnet"
+
+const bnbClient = new BnbApiClient(api);
+bnbClient.chooseNetwork(net);
+
+async function main() {
+  await bnbClient.setPrivateKey(privKey);
+  await bnbClient.initChain();
+  await bnbClient.tokens.issue(tokenAddr, tokenName, tokenSymb, tokenSupp, tokenMint);
+}
+main();
+```
 
 ## crypto
 
