@@ -1,14 +1,5 @@
 ## client
 
-### RPC example (getAccount)
-
-```js
-const sdk = require('@binance-chain/javascript-sdk')
-const rpc = new sdk.rpc('https://dataseed1.binance.org:443')
-rpc.getAccount('bnb1qfmufc2q30cgw82ykjlpfeyauhcf5mad6p5y8t').then(x => console.log('',JSON.stringify(x)))
-//  -> {"base":{"address":"bnb1qfmufc2q30cgw82ykjlpfeyauhcf5mad6p5y8t","coins":[{"denom":"BNB","amount":2843667357},{"denom":"MTV-4C6","amount":7711000000000}],"public_key":{"type":"Buffer","data":[235,90,233,135,33,3,21,36,100,69,241,5,162,40,77,204,210,190,159,234,66,242,232,59,133,159,82,159,122,185,65,28,191,55,53,132,61,135]},"account_number":221399,"sequence":7383},"name":"","locked":[{"denom":"BNB","amount":2473269620},{"denom":"MTV-4C6","amount":6645000000000}],"frozen":[]}
-```
-
 ### Example of a wallet-to-wallet transfer
 
 ```js
@@ -81,6 +72,15 @@ async function main() {
   await bnbClient.tokens.issue(tokenAddr, tokenName, tokenSymb, tokenSupp, tokenMint);
 }
 main();
+```
+
+### RPC example (getAccount)
+
+```js
+const sdk = require('@binance-chain/javascript-sdk')
+const rpc = new sdk.rpc('https://dataseed1.binance.org:443')
+rpc.getAccount('bnb1qfmufc2q30cgw82ykjlpfeyauhcf5mad6p5y8t').then(x => console.log('',JSON.stringify(x)))
+//  -> {"base":{"address":"bnb1qfmufc2q30cgw82ykjlpfeyauhcf5mad6p5y8t","coins":[{"denom":"BNB","amount":2843667357},{"denom":"MTV-4C6","amount":7711000000000}],"public_key":{"type":"Buffer","data":[235,90,233,135,33,3,21,36,100,69,241,5,162,40,77,204,210,190,159,234,66,242,232,59,133,159,82,159,122,185,65,28,191,55,53,132,61,135]},"account_number":221399,"sequence":7383},"name":"","locked":[{"denom":"BNB","amount":2473269620},{"denom":"MTV-4C6","amount":6645000000000}],"frozen":[]}
 ```
 
 ## crypto
